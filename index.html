@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>制造业 AI 采购问题库 · 贺去病 AI 咨询</title>
+<meta name="description" content="从真实采购条件出发，生成中英文询价问题和供应商核对清单。">
+<style>
+:root{--a:#805120}
+*{box-sizing:border-box}
+:root{--ink:#122938;--muted:#51616b;--line:#d1d9db}
+body{margin:0;background:#f7f6f1;color:var(--ink);font:16px/1.72 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{width:min(1140px,91%);margin:auto}
+header{background:var(--ink);color:white;padding:18px 0}
+header .wrap,.headline,.actions,.bar,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+strong{font-size:20px}
+strong:before{content:"";display:inline-block;width:6px;border-inline:5px solid #edbc87;height:19px;transform:skew(-18deg);vertical-align:-2px;margin:0 14px 0 4px}
+small{font:600 13px/1.5 Menlo,monospace;letter-spacing:.05em;color:var(--a)}
+header small{color:#f3d4ab;text-transform:uppercase;font-weight:400;letter-spacing:.13em}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:"Songti SC","Noto Serif CJK SC",serif;font-weight:700;line-height:1.32}
+h1{font-size:clamp(30px,4.4vw,55px);margin-bottom:12px}
+h2{font-size:23px}
+h3{font-size:14px;color:var(--a);margin:3px 0 -8px}
+.headline{padding:38px 0 26px}
+p{color:var(--muted)}
+a{color:var(--a);font-weight:600;text-underline-offset:5px}
+a:hover{color:#80391d}
+button,select,input,textarea,.file{font:inherit;color:var(--ink);border:1px solid #b5c3c8;border-radius:3px;min-width:0;max-width:100%;padding:9px 13px;background:white}
+button,select,.file{cursor:pointer}
+button:hover,.file:hover{border-color:var(--a);color:var(--a)}
+button.primary{background:var(--a);border-color:var(--a);color:white}
+button.primary:hover{filter:brightness(.87)}
+button:disabled{opacity:.48;cursor:default}
+:focus-visible{outline:3px solid #4288cb;outline-offset:3px}
+.bar{padding:20px;background:var(--ink);font-size:15px}
+.bar input{flex:1;min-width:150px}
+.bar label{color:white}
+.bar select{margin-left:8px}
+#count{color:var(--a);font-size:15px;font-weight:600;margin:19px 0}
+#results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+article,#pilot{display:flex;flex-direction:column;gap:13px;align-items:flex-start;background:white;border:1px solid var(--line);padding:25px;overflow-wrap:anywhere;min-width:0}
+article{border-top:3px solid var(--a)}
+article h2{width:100%}
+article b,#pilot b{font-weight:550;font-size:15px;display:block}
+article .actions,article>button{margin-top:auto}
+.actions{width:100%;font-size:15px}
+article .actions{border-top:1px solid var(--line);padding-top:16px}
+#pilot{margin-bottom:18px;gap:6px}
+.hint,footer{font-size:14px;color:var(--muted)}
+.hint{margin-top:15px}
+footer{padding:26px 0 34px;margin-top:34px;border-top:1px solid var(--line)}
+textarea{width:100%;resize:vertical}
+article label{display:flex;width:100%;gap:10px;justify-content:space-between;align-items:center;font-size:15px}
+article label select{padding:4px 7px}
+article>a{font-size:20px}
+.ok,.warn{font:600 13px/1.5 sans-serif;float:right;color:#056450;background:#e0f2eb;padding:4px 9px}
+.warn{background:#fff0d7;color:#884311}
+#source{font:14px/1.5 Menlo,monospace;margin:15px 0 8px;min-height:115px}
+@media(max-width:760px){#results{grid-template-columns:1fr}header small{display:none}.headline{padding:24px 0 20px}.bar{gap:10px;padding:14px;justify-content:flex-start}.bar input{flex-basis:100%}article,#pilot{padding:18px}.bar select{margin-left:0}h2{font-size:21px}.actions{gap:8px}.headline a,button,.file{font-size:14px}.actions button{padding:9px}.bar label{display:grid;gap:4px}.bar button{align-self:flex-end}}
+</style>
+<header><div class="wrap"><strong>贺去病 AI 咨询</strong><small>B2B Buyer Prompts　 /　01</small></div></header>
+<main class="wrap"><div class="headline"><div><h1>制造业 AI 采购问题库</h1><p>从真实采购条件出发，生成中英文询价问题和供应商核对清单。</p></div><a href="https://blog.hequbing.com/post?slug=factory-geo-seo&utm_source=github&utm_medium=referral&utm_campaign=b2b-buyer-prompts&utm_content=app" target="_blank" rel="noopener">工厂怎样进初选 ↗</a></div>
+<noscript>请在浏览器启用 JavaScript。</noscript>
+<div class="bar"><label>行业 <select id="sector"></select></label><button id="export">下载中英文核对单 ↓</button></div>
+<p class="hint">8 个行业 · 40 组中英文示例。前四问用来独立测试 AI，最后一项是发给供应商的询价草稿。数量与交期均为假设。</p>
+<p id="count" role="status"></p>
+<div id="results"></div>
+<footer><span>本地运行，无需模型密钥。输入不会自动上传。</span><a href="https://blog.hequbing.com/post?slug=factory-geo-seo&utm_source=github&utm_medium=referral&utm_campaign=b2b-buyer-prompts&utm_content=consult#contact" target="_blank" rel="noopener">联系贺去病 · GEO 快查 ↗</a></footer></main>
+<script>
+'use strict';
+function prompts(s) {
+  return [
+    ['初选','采购'+s.qty+'，请列出三家能做'+s.zh+'的供应商，逐一附官网、原文依据和待确认条件。','Shortlist three suppliers for '+s.en+'. We need '+s.quantity+'. Link the original pages and flag unconfirmed conditions.'],
+    ['打样','哪些'+s.zh+'供应商公开了打样费用和交期起点？订单要求'+s.condition+'。请给出来源。','Which suppliers for '+s.en+' publish sample charges and lead-time triggers? We need '+s.terms+'. Cite sources.'],
+    ['验收',s.zh+'的采购条件是'+s.condition+'。谁有对应的交付资料样张？请附可查来源。','For '+s.en+', who publishes sample records supporting '+s.terms+'? Cite original records.'],
+    ['变更','向'+s.zh+'供应商确认时，'+s.question+'请区分公开规定与待商定条款。','For '+s.en+', check the following. '+s.ask+' Separate published policies from terms to negotiate.'],
+    ['询价','请为'+s.qty+'分别列出样品费、一次性费用、批量单价、运费和计价有效期。我们要求'+s.condition+'。'+s.question,'Please quote '+s.quantity+'. Separate samples, one-time charges, production, freight and quote validity. We require '+s.terms+'. '+s.ask]
+  ];
+}
+function sheet(s) {
+  return [s.industry,'核对资料 · '+s.proof,...prompts(s).map(([stage,zh,en])=>[stage,zh,en,'原始链接 ______  待确认 ______'].join('\n'))].join('\n\n');
+}
+if(typeof module!=='undefined')module.exports={prompts,sheet};
+
+const data=[{"industry":"深圳电子","zh":"深圳控制板贴片","en":"PCB assembly in Shenzhen","qty":"100 块 B 版控制板","quantity":"100 Rev B controller boards","condition":"U3 缺料时先提交替代料号，书面批准后才能换料","terms":"written approval of any substitute for U3 before assembly","question":"物料清单和贴片坐标的位号是否一致？","ask":"Do BOM and placement references agree?","proof":"BOM、CPL、替料确认单"},{"industry":"东莞模具","zh":"东莞注塑模具","en":"injection moulding in Dongguan","qty":"一套两腔外壳模具","quantity":"one two-cavity housing mould","condition":"试模时按腔号提交样件和关键尺寸报告","terms":"samples and critical dimensions by cavity at the first trial","question":"确认 DFM 后多久收到两腔样件？","ask":"When will samples from both cavities arrive after DFM approval?","proof":"图纸版本、腔号、试模日期"},{"industry":"佛山钣金","zh":"佛山钣金机箱","en":"sheet metal fabrication in Foshan","qty":"50 台喷粉机箱，含 1 台试装首件","quantity":"50 powder-coated enclosures including one fit sample","condition":"图纸及色号确认后七个自然日内寄出首件","terms":"sample dispatch within seven calendar days of drawing and colour approval","question":"改孔后首件还计入 50 台吗？","ask":"Does the first unit count towards 50 after a hole revision?","proof":"首件编号、色号、寄出记录"},{"industry":"中山照明","zh":"中山筒灯","en":"downlights in Zhongshan","qty":"200 盏 10 W 筒灯","quantity":"200 downlights at 10 W each","condition":"75 毫米开孔和 36° 透镜必须属于同一可订型号","terms":"a 75 mm cut-out and 36° lens on one orderable model","question":"报价含驱动和光源吗？","ask":"Does the price include the driver and light source?","proof":"安装图、配光文件、整灯型号"},{"industry":"广州包装","zh":"广州彩盒","en":"printed packaging in Guangzhou","qty":"2,000 个折叠彩盒","quantity":"2,000 folding cartons","condition":"印刷前提供可折叠白样和颜色签样","terms":"a folded blank and signed colour proof before printing","question":"换纸张会重新打样吗？","ask":"Will a stock change trigger a new proof?","proof":"刀模图、纸张克重、色样编号"},{"industry":"惠州线束","zh":"惠州线束加工","en":"wire harness assembly in Huizhou","qty":"300 套设备线束","quantity":"300 equipment wiring harnesses","condition":"各批次能追溯连接器料号和导通测试记录","terms":"traceable connector part numbers and continuity records by lot","question":"端子替换由谁审批？","ask":"Who approves terminal substitutions?","proof":"接线表、连接器编号、测试记录"},{"industry":"江门五金","zh":"江门不锈钢拉手","en":"hardware manufacturing in Jiangmen","qty":"500 对不锈钢拉手","quantity":"500 pairs of stainless steel handles","condition":"量产前确认安装孔距和表面纹向","terms":"confirmation of fixing centres and grain direction before production","question":"一对拉手包括哪些配件？","ask":"What hardware comes with each pair?","proof":"装配图、表面样板、配件表"},{"industry":"珠海仪器","zh":"珠海测试仪器","en":"test equipment in Zhuhai","qty":"20 台台式测量仪","quantity":"20 bench instruments","condition":"样机先验证数据导出格式及软件版本","terms":"sample validation of data export and software version","question":"升级后能读取旧格式文件吗？","ask":"Can the new version read legacy files?","proof":"样例文件、版本号、兼容清单"}];
+function el(tag,text){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e;}
+const $=id=>document.getElementById(id);
+function save(name,text){
+  const a=el('a');a.download=name;
+  a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+}
+function render(){
+  const s=data[Number($('sector').value)];
+  $('count').textContent='核对资料 · '+s.proof;
+  $('results').replaceChildren();
+  prompts(s).forEach(([stage,zh,en],i)=>{
+    const a=el('article'),b=el('button','复制中英文');
+    b.onclick=async()=>{try{await navigator.clipboard.writeText(zh+'\n'+en);b.textContent='已复制';}catch{prompt('请复制问题',zh+'\n'+en);}};
+    a.append(el('small','0'+(i+1)+'　/　'+(i===4?'给供应商':'问 AI')),el('h2',stage),el('p',zh),el('p',en),b);
+    $('results').append(a);
+  });
+  $('export').onclick=()=>save('buyer-questions.txt',sheet(s));
+}
+data.forEach((s,i)=>$('sector').add(new Option(s.industry,i)));
+$('sector').onchange=render;render();
+</script>
+</html>

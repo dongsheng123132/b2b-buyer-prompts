@@ -1,0 +1,98 @@
+[
+  {
+    "industry": "深圳电子",
+    "zh": "深圳控制板贴片",
+    "en": "PCB assembly in Shenzhen",
+    "qty": "100 块 B 版控制板",
+    "quantity": "100 Rev B controller boards",
+    "condition": "U3 缺料时先提交替代料号，书面批准后才能换料",
+    "terms": "written approval of any substitute for U3 before assembly",
+    "question": "物料清单和贴片坐标的位号是否一致？",
+    "ask": "Do BOM and placement references agree?",
+    "proof": "BOM、CPL、替料确认单"
+  },
+  {
+    "industry": "东莞模具",
+    "zh": "东莞注塑模具",
+    "en": "injection moulding in Dongguan",
+    "qty": "一套两腔外壳模具",
+    "quantity": "one two-cavity housing mould",
+    "condition": "试模时按腔号提交样件和关键尺寸报告",
+    "terms": "samples and critical dimensions by cavity at the first trial",
+    "question": "确认 DFM 后多久收到两腔样件？",
+    "ask": "When will samples from both cavities arrive after DFM approval?",
+    "proof": "图纸版本、腔号、试模日期"
+  },
+  {
+    "industry": "佛山钣金",
+    "zh": "佛山钣金机箱",
+    "en": "sheet metal fabrication in Foshan",
+    "qty": "50 台喷粉机箱，含 1 台试装首件",
+    "quantity": "50 powder-coated enclosures including one fit sample",
+    "condition": "图纸及色号确认后七个自然日内寄出首件",
+    "terms": "sample dispatch within seven calendar days of drawing and colour approval",
+    "question": "改孔后首件还计入 50 台吗？",
+    "ask": "Does the first unit count towards 50 after a hole revision?",
+    "proof": "首件编号、色号、寄出记录"
+  },
+  {
+    "industry": "中山照明",
+    "zh": "中山筒灯",
+    "en": "downlights in Zhongshan",
+    "qty": "200 盏 10 W 筒灯",
+    "quantity": "200 downlights at 10 W each",
+    "condition": "75 毫米开孔和 36° 透镜必须属于同一可订型号",
+    "terms": "a 75 mm cut-out and 36° lens on one orderable model",
+    "question": "报价含驱动和光源吗？",
+    "ask": "Does the price include the driver and light source?",
+    "proof": "安装图、配光文件、整灯型号"
+  },
+  {
+    "industry": "广州包装",
+    "zh": "广州彩盒",
+    "en": "printed packaging in Guangzhou",
+    "qty": "2,000 个折叠彩盒",
+    "quantity": "2,000 folding cartons",
+    "condition": "印刷前提供可折叠白样和颜色签样",
+    "terms": "a folded blank and signed colour proof before printing",
+    "question": "换纸张会重新打样吗？",
+    "ask": "Will a stock change trigger a new proof?",
+    "proof": "刀模图、纸张克重、色样编号"
+  },
+  {
+    "industry": "惠州线束",
+    "zh": "惠州线束加工",
+    "en": "wire harness assembly in Huizhou",
+    "qty": "300 套设备线束",
+    "quantity": "300 equipment wiring harnesses",
+    "condition": "各批次能追溯连接器料号和导通测试记录",
+    "terms": "traceable connector part numbers and continuity records by lot",
+    "question": "端子替换由谁审批？",
+    "ask": "Who approves terminal substitutions?",
+    "proof": "接线表、连接器编号、测试记录"
+  },
+  {
+    "industry": "江门五金",
+    "zh": "江门不锈钢拉手",
+    "en": "hardware manufacturing in Jiangmen",
+    "qty": "500 对不锈钢拉手",
+    "quantity": "500 pairs of stainless steel handles",
+    "condition": "量产前确认安装孔距和表面纹向",
+    "terms": "confirmation of fixing centres and grain direction before production",
+    "question": "一对拉手包括哪些配件？",
+    "ask": "What hardware comes with each pair?",
+    "proof": "装配图、表面样板、配件表"
+  },
+  {
+    "industry": "珠海仪器",
+    "zh": "珠海测试仪器",
+    "en": "test equipment in Zhuhai",
+    "qty": "20 台台式测量仪",
+    "quantity": "20 bench instruments",
+    "condition": "样机先验证数据导出格式及软件版本",
+    "terms": "sample validation of data export and software version",
+    "question": "升级后能读取旧格式文件吗？",
+    "ask": "Can the new version read legacy files?",
+    "proof": "样例文件、版本号、兼容清单"
+  }
+]
